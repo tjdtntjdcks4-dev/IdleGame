@@ -7,16 +7,9 @@ public class EnemyStats : MonoBehaviour, ICombatTarget
     // 적 기본 스탯
     // ================================
     [Header("Enemy Stats")]
-
-    // 적의 최대 체력
     [SerializeField] private int maxHealth = 50;
-
-    // 적의 방어력
-    // 플레이어가 데미지를 계산할 때 사용됨
     [SerializeField] private int defense = 2;
 
-    // 적의 회피율
-    // 플레이어 공격이 빗나갈 확률 계산에 사용됨
     [Range(0f, 100f)]
     [SerializeField] private float evasion = 5f;
 
@@ -24,11 +17,7 @@ public class EnemyStats : MonoBehaviour, ICombatTarget
     // 런타임 체력
     // ================================
     [Header("Runtime")]
-
-    // 현재 체력
     [SerializeField] private int currentHealth;
-
-    // 사망 처리 중복 방지
     [SerializeField] private bool isDead;
 
     // ================================
@@ -43,13 +32,7 @@ public class EnemyStats : MonoBehaviour, ICombatTarget
     // ================================
     // 이벤트
     // ================================
-
-    // 적 체력이 바뀔 때 실행
-    // 첫 번째 int: 현재 체력
-    // 두 번째 int: 최대 체력
     public event Action<int, int> OnHealthChanged;
-
-    // 적이 죽었을 때 실행
     public event Action OnDead;
 
     private void Awake()
@@ -92,6 +75,9 @@ public class EnemyStats : MonoBehaviour, ICombatTarget
         isDead = true;
 
         Debug.Log($"{gameObject.name} 사망");
+
+        // 재화 보상 지급
+        GetComponent<CurrencyRewardDropper>()?.DropReward();
 
         OnDead?.Invoke();
 
